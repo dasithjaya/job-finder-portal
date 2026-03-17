@@ -19,4 +19,16 @@ public class JobService {
     public List<JobPost> getAllJobs() {
         return repo.getAllJobs();
     }
+
+    public JobPost getJob(int postId) {
+        return repo.getJob(postId);
+    }
+
+    public JobPost updateJob(JobPost jobPost) {
+        return repo.updateJob(jobPost);
+    }
+
+    public String deleteJob(int postId) {
+        return repo.deleteJob(postId);
+    }
 }
