@@ -37,6 +37,11 @@ public class JobRestController {
         return service.getJob(postId);
     }
 
+    @GetMapping("job-posts/keyword/{keyword}")
+    public List<JobPost> searchByKeyword(@PathVariable("keyword") String keyword) {
+        return service.searchByKeyword(keyword);
+    }
+
     // Also as above "produces", for the POST requests we can define an acceptable type using "consumes"
     // Otherwise server will return 415 "Unsupported Media Type" error
     @PostMapping(path = "job-post", consumes = {"application/json"})

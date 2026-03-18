@@ -51,4 +51,8 @@ public class JpaJobService {
 
         repo.saveAll(jobs);
     }
+
+    public List<JobPost> searchByKeyword(String keyword) {
+        return repo.findByPostProfileContainingOrPostDescContaining(keyword, keyword);
+    }
 }
