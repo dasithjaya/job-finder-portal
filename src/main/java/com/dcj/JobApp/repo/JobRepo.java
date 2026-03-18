@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-@Repository
+//@Repository
 public class JobRepo {
 
     List<JobPost> jobs = new ArrayList<>(Arrays.asList(
