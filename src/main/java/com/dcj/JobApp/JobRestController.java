@@ -2,6 +2,7 @@ package com.dcj.JobApp;
 
 import com.dcj.JobApp.model.JobPost;
 import com.dcj.JobApp.service.JobService;
+import com.dcj.JobApp.service.JpaJobService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:3000/")
 public class JobRestController {
     @Autowired
-    private JobService service;
+    private JpaJobService service;
 
     @GetMapping("job-posts")
 //    @ResponseBody
@@ -50,7 +51,13 @@ public class JobRestController {
     }
 
     @DeleteMapping("job-post/{postId}")
-    public String deleteJob(@PathVariable("postId") int postId) {
-        return service.deleteJob(postId);
+    public void deleteJob(@PathVariable("postId") int postId) {
+        service.deleteJob(postId);
+    }
+
+    @GetMapping("load")
+    public String loadData() {
+        service.loadData();
+        return "Success";
     }
 }
